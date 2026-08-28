@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGT Media</title>
+<meta name="description" content="Digital marketing for creators. Paid ads, email retention, publishing.">
+<meta name="color-scheme" content="only light">
+<meta property="og:title" content="AGT Media">
+<meta property="og:description" content="Digital marketing for creators. Paid ads, email retention, publishing.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/star-circle.png">
+<link rel="icon" href="assets/star-circle.png">
+<style>
+  /* Palette sampled from the AGT assets themselves:
+     ground = Star Circle.png background, accent = Blue Script Stamp blue. */
+  :root {
+    --ground:    #FEFEFE;
+    --ink:       #101215;
+    --ink-soft:  #5C636E;
+    --rule:      #E6E9EF;
+    --accent:    #013784;
+    --sans: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(56px, 11vw, 128px) 24px clamp(48px, 8vw, 88px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(56px, 9vw, 104px);
+  }
+
+  /* ---- Hero ---- */
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  .mark {
+    display: block;
+    width: clamp(190px, 34vw, 264px);
+    height: auto;
+  }
+
+  .wordmark {
+    margin: 0;
+    font-size: clamp(2.25rem, 7.5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .tagline {
+    margin: 0;
+    max-width: 46ch;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 2.3vw, 1.1875rem);
+    line-height: 1.55;
+  }
+
+  /* Keep each sentence whole so any wrap lands at the sentence break. */
+  .tagline span { display: inline-block; }
+
+  .contact {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+  }
+
+  .link {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(1, 55, 132, 0.28);
+    padding-bottom: 1px;
+    transition: border-color 0.16s ease;
+  }
+
+  .link:hover { border-bottom-color: currentColor; }
+
+  .link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .sep {
+    color: var(--ink-soft);
+    opacity: 0.55;
+  }
+
+  /* ---- Results ---- */
+
+  .results {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    color: var(--accent);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .grid {
+    --gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    width: 100%;
+  }
+
+  .tile {
+    flex: 0 1 336px;
+    width: 336px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    font: inherit;
+    text-align: center;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--ground);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 0.16s ease;
+  }
+
+  .tile:hover { border-color: #C7D0E0; }
+
+  .tile:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .tile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .tile-title {
+    padding: 11px 12px 12px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.002em;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  /* ---- Lightbox ---- */
+
+  /* The dim lives on the dialog itself (fixed, full-viewport) rather than on
+     ::backdrop, which some engines fail to paint over the whole viewport. */
+  .lb {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(16, 18, 21, 0.84);
+    overflow: hidden;
+  }
+
+  .lb[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lb::backdrop { background: transparent; }
+
+  .lb-stage {
+    flex: 0 0 auto;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: min(92vw, 880px);
+  }
+
+  .lb-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 74vh;        /* leaves room for the caption below */
+    background: var(--ground);
+    border-radius: 4px;
+    cursor: zoom-in;
+  }
+
+  .lb-cap {
+    max-width: min(92vw, 620px);
+    margin: 0;
+    text-align: center;
+    color: var(--ground);
+  }
+
+  .lb-title {
+    margin: 0 0 7px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.008em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .lb-desc {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: rgba(254, 254, 254, 0.74);
+    text-wrap: pretty;
+  }
+
+  /* Second click: show the 1600px source at full size and let the dialog
+     scroll. `margin: auto` centers it while it still fits, and — unlike flex
+     centering — never clips the top/left once it overflows. The caption is
+     dropped so the image alone owns the viewport. */
+  .lb.zoomed {
+    overflow: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lb.zoomed .lb-stage { max-width: none; gap: 0; }
+
+  .lb.zoomed .lb-cap { display: none; }
+
+  .lb.zoomed .lb-img {
+    flex: 0 0 auto;          /* flex items shrink by default; keep the full 1600px */
+    width: 1600px;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    cursor: zoom-out;
+  }
+
+  /* ---- Lightbox prev / next ---- */
+
+  .lb-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--ground);
+    background: rgba(16, 18, 21, 0.55);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+  }
+
+  .lb-nav.prev { left: 18px; }
+  .lb-nav.next { right: 18px; }
+
+  .lb-nav:hover { background: rgba(16, 18, 21, 0.8); }
+
+  .lb-nav:focus-visible {
+    outline: 2px solid var(--ground);
+    outline-offset: 2px;
+    background: rgba(16, 18, 21, 0.8);
+  }
+
+  /* Arrows are for pointers; touch gets the swipe. Keyed to input device, not
+     width, so a narrow desktop window keeps them. */
+  @media (hover: hover) and (pointer: fine) {
+    .lb[open] .lb-nav { display: flex; }
+  }
+
+  /* Must follow the rule above — same specificity, so order decides. */
+  .lb.zoomed .lb-nav { display: none; }
+
+  /* Step between results. Out then in, in the direction of travel. */
+  .lb-stage.out-r { animation: st-out-r 0.14s ease-in forwards; }
+  .lb-stage.out-l { animation: st-out-l 0.14s ease-in forwards; }
+  .lb-stage.in-r { animation: st-in-r 0.2s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  .lb-stage.in-l { animation: st-in-l 0.2s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+  @keyframes st-out-r { to { opacity: 0; transform: translateX(-26px); } }
+  @keyframes st-out-l { to { opacity: 0; transform: translateX(26px); } }
+  @keyframes st-in-r { from { opacity: 0; transform: translateX(26px); } }
+  @keyframes st-in-l { from { opacity: 0; transform: translateX(-26px); } }
+
+  .lb-close {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--ground);
+    /* Its own dark ground: when zoomed, the white screenshot fills the
+       viewport and a bare white glyph would disappear against it. */
+    background: rgba(16, 18, 21, 0.55);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+  }
+
+  .lb-close:hover { background: rgba(16, 18, 21, 0.78); }
+
+  .lb-close:focus-visible {
+    outline: 2px solid var(--ground);
+    outline-offset: 2px;
+    background: rgba(16, 18, 21, 0.78);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lb[open] { animation: lb-fade 0.18s ease-out; }
+    .lb[open] .lb-img { animation: lb-rise 0.18s ease-out; }
+
+    /* Exit: the dialog stays open until these finish (see dismiss() below). */
+    .lb[open].closing { animation: lb-fade-out 0.16s ease-in forwards; }
+    .lb[open].closing .lb-img { animation: lb-sink 0.16s ease-in forwards; }
+  }
+
+  @keyframes lb-fade { from { opacity: 0; } }
+  @keyframes lb-fade-out { to { opacity: 0; } }
+
+  /* Opacity only: `transform` on the image belongs to the zoom transition, and
+     a keyframe animation would outrank the inline transform it sets. */
+  @keyframes lb-rise { from { opacity: 0; } }
+  @keyframes lb-sink { to { opacity: 0; } }
+
+  /* Below the point where two 336px tiles fit, switch to percentages so it
+     holds two per row instead of dropping to one. */
+  @media (max-width: 760px) {
+    .page {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .grid { --gap: 12px; }
+
+    .tile {
+      flex: 0 1 calc(50% - var(--gap) / 2);
+      width: calc(50% - var(--gap) / 2);
+    }
+  }
+
+  /* ---- Footer ---- */
+
+  .foot {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <img class="mark" src="assets/star-circle.png" width="800" height="800"
+           alt="AGT Media logo: a circle of twelve stars with the word agt.">
+      <h1 class="wordmark">AGT Media</h1>
+      <p class="tagline"><span>Digital marketing for creators.</span> <span>Paid ads, email retention, publishing.</span></p>
+      <p class="contact">
+        <a class="link" href="https://www.instagram.com/agtmediaorg" target="_blank" rel="noopener noreferrer">@agtmediaorg</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a class="link" href="mailto:tochi@agtmedia.org">tochi@agtmedia.org</a>
+      </p>
+    </header>
+
+    <section class="results">
+      <h2 class="eyebrow">Results</h2>
+
+      <div class="grid">
+        <button class="tile" type="button"
+                data-zoom="assets/result-1-zoom.jpg"
+                data-title="High Revenue Potential"
+                data-desc="$0 to $29,126 in under four months with zero organic content. Paid traffic, email, and a store built to convert.">
+          <img src="assets/result-1.png" width="800" height="800" loading="lazy" decoding="async"
+               alt="Store dashboard showing total sales of $29,126.99.">
+          <span class="tile-title">High Revenue Potential</span>
+        </button>
+        <button class="tile" type="button"
+                data-zoom="assets/result-2-zoom.jpg"
+                data-title="High Earning Months"
+                data-desc="$9,426 in a single month, up 3% over the month before. Steady daily revenue instead of one lucky launch spike.">
+          <img src="assets/result-2.png" width="800" height="800" loading="lazy" decoding="async"
+               alt="Total sales over time chart: $9,426.40 across a month, up 3% on the prior period.">
+          <span class="tile-title">High Earning Months</span>
+        </button>
+        <button class="tile" type="button"
+                data-zoom="assets/result-3-zoom.jpg"
+                data-title="Efficient Ad Spend"
+                data-desc="We returned $355 for our client with only $87 of spend, maximizing retargeting through Meta and Klaviyo.">
+          <img src="assets/result-3.png" width="800" height="800" loading="lazy" decoding="async"
+               alt="Pinned metrics: total sales $355 up 228.49%, ad spend $87 down 14.36%, ROAS 4.09 up 282.24%.">
+          <span class="tile-title">Efficient Ad Spend</span>
+        </button>
+        <button class="tile" type="button"
+                data-zoom="assets/result-4-zoom.jpg"
+                data-title="Higher AOVs"
+                data-desc="We rebuild the store layout and buying journey so every visit is worth more. Result: 66% more revenue per order, from the same traffic.">
+          <img src="assets/result-4.png" width="800" height="800" loading="lazy" decoding="async"
+               alt="Order list with every order marked paid and fulfilled, ranging from $74.00 to $148.80.">
+          <span class="tile-title">Higher AOVs</span>
+        </button>
+        <button class="tile" type="button"
+                data-zoom="assets/result-5-zoom.jpg"
+                data-title="Engaging Email Campaigns"
+                data-desc="We write email campaigns, subject lines, and body that customers look forward to, while also converting users to make continuous purchases.">
+          <img src="assets/result-5.png" width="800" height="800" loading="lazy" decoding="async"
+               alt="Email campaign results: 48.31% open rate, 1.15% click rate, 11,461 total recipients.">
+          <span class="tile-title">Engaging Email Campaigns</span>
+        </button>
+        <button class="tile" type="button"
+                data-zoom="assets/result-6-zoom.jpg"
+                data-title="Evergreen Email Strategy"
+                data-desc="We build evergreen email flows to get every dollar out of paid traffic. Our flows and campaign create a ~30% lift in revenue for our clients.">
+          <img src="assets/result-6.png" width="800" height="800" loading="lazy" decoding="async"
+               alt="Email attributed revenue of $10,090.07, 30.31% of total: $4,047.29 from campaigns and $6,042.78 from flows.">
+          <span class="tile-title">Evergreen Email Strategy</span>
+        </button>
+      </div>
+
+    </section>
+
+    <p class="foot">&copy; 2026 AGT Media &middot; Full site coming soon</p>
+
+  </main>
+
+  <dialog class="lb" id="lb" aria-labelledby="lbTitle">
+    <div class="lb-stage">
+      <img class="lb-img" id="lbImg" alt="">
+      <figcaption class="lb-cap">
+        <h2 class="lb-title" id="lbTitle"></h2>
+        <p class="lb-desc" id="lbDesc"></p>
+      </figcaption>
+    </div>
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous result">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="Next result">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+  </dialog>
+
+  <script>
+    (function () {
+      var lb = document.getElementById('lb');
+      var lbImg = document.getElementById('lbImg');
+      var lbTitle = document.getElementById('lbTitle');
+      var lbDesc = document.getElementById('lbDesc');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var opener = null;
+      var timer = null;
+
+      if (typeof lb.showModal !== 'function') return;   // no dialog support: tiles stay inert
+
+      function finish() {
+        clearTimeout(timer);
+        lb.classList.remove('closing');
+        if (lb.open) lb.close();
+      }
+
+      var EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
+
+      function resetZoom() {
+        lb.classList.remove('zoomed');
+        lb.scrollTop = 0;
+        lb.scrollLeft = 0;
+        lbImg.style.transition = '';
+        lbImg.style.transform = '';
+        lbImg.style.transformOrigin = '';
+      }
+
+      // Ease between the fit and zoomed layouts (FLIP): switch layout first,
+      // then replay the image from its previous geometry and transition back
+      // to none. Transform-only, so it animates without reflowing each frame,
+      // and the point under the cursor stays pinned throughout.
+      function morph(applyLayout, cx, cy) {
+        var a = lbImg.getBoundingClientRect();       // current visual box
+        var fx = (a.width ? (cx - a.left) / a.width : 0.5);
+        var fy = (a.height ? (cy - a.top) / a.height : 0.5);
+
+        lbImg.style.transition = 'none';
+        lbImg.style.transform = 'none';
+
+        applyLayout(fx, fy);
+
+        if (reduce.matches) { lbImg.style.transition = ''; return; }
+
+        var b = lbImg.getBoundingClientRect();       // new laid-out box
+        var dx = (b.left + fx * b.width) - cx;
+        var dy = (b.top + fy * b.height) - cy;
+        var s = b.width ? a.width / b.width : 1;
+
+        lbImg.style.transformOrigin = (fx * 100) + '% ' + (fy * 100) + '%';
+        lbImg.style.transform =
+          'translate(' + (-dx) + 'px, ' + (-dy) + 'px) scale(' + s + ')';
+
+        void lbImg.offsetWidth;                      // commit the "from" frame
+        lbImg.style.transition = 'transform 0.34s ' + EASE;
+        lbImg.style.transform = 'none';
+      }
+
+      function centreOn(fx, fy) {
+        lb.scrollLeft = fx * lbImg.offsetWidth - lb.clientWidth / 2;
+        lb.scrollTop = fy * lbImg.offsetHeight - lb.clientHeight / 2;
+      }
+
+      // Swap in the hi-res only once it has decoded, so there is no blank frame.
+      function loadHiRes(fx, fy) {
+        var url = opener && opener.getAttribute('data-zoom');
+        if (!url || lbImg.src.indexOf(url) !== -1) return;
+        var pre = new Image();
+        pre.onload = function () {
+          if (!lb.classList.contains('zoomed')) return;
+          lbImg.src = url;
+          requestAnimationFrame(function () { centreOn(fx, fy); });
+        };
+        pre.src = url;
+      }
+
+      function zoomIn(e) {
+        morph(function (fx, fy) {
+          lb.classList.add('zoomed');
+          centreOn(fx, fy);
+          loadHiRes(fx, fy);
+        }, e.clientX, e.clientY);
+      }
+
+      function zoomOut(e) {
+        morph(function () {
+          lb.classList.remove('zoomed');
+          lb.scrollLeft = 0;
+          lb.scrollTop = 0;
+        }, e.clientX, e.clientY);
+      }
+
+      // Hold the dialog open through the exit animation, then close for real.
+      // The timeout is a safety net in case animationend never fires.
+      function dismiss() {
+        if (lb.classList.contains('closing')) return;
+        // Drop any in-flight zoom transition: transitions outrank animations
+        // in the cascade and would otherwise beat the closing keyframes.
+        lbImg.style.transition = '';
+        if (reduce.matches) { finish(); return; }
+        lb.classList.add('closing');
+        timer = setTimeout(finish, 300);
+      }
+
+      var stage = document.querySelector('.lb-stage');
+      var tiles = [];
+      var current = -1;
+      var busy = false;
+      var swipeHandled = false;
+
+      function render(tile) {
+        var img = tile.querySelector('img');
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = tile.getAttribute('data-title') || '';
+        lbDesc.textContent = tile.getAttribute('data-desc') || '';
+        opener = tile;
+      }
+
+      // dir: 1 next, -1 previous. Wraps both ways, so there is no last result.
+      function navigate(dir) {
+        if (busy || tiles.length < 2) return;
+        resetZoom();
+        var next = (current + dir + tiles.length) % tiles.length;
+
+        if (reduce.matches) {
+          current = next;
+          render(tiles[next]);
+          return;
+        }
+
+        busy = true;
+        stage.classList.remove('in-r', 'in-l');
+        stage.classList.add(dir > 0 ? 'out-r' : 'out-l');
+
+        setTimeout(function () {                 // matches the 0.14s exit
+          current = next;
+          render(tiles[next]);
+          stage.classList.remove('out-r', 'out-l');
+          stage.classList.add(dir > 0 ? 'in-r' : 'in-l');
+          setTimeout(function () { busy = false; }, 200);
+        }, 140);
+      }
+
+      // Delegated, so any tile in the grid opens the lightbox.
+      document.addEventListener('click', function (e) {
+        var tile = e.target.closest && e.target.closest('.tile');
+        if (!tile) return;
+        tiles = Array.prototype.slice.call(document.querySelectorAll('.grid .tile'));
+        current = tiles.indexOf(tile);
+        stage.classList.remove('in-r', 'in-l', 'out-r', 'out-l');
+        render(tile);
+        lb.showModal();
+      });
+
+      document.getElementById('lbPrev').addEventListener('click', function () { navigate(-1); });
+      document.getElementById('lbNext').addEventListener('click', function () { navigate(1); });
+
+      lb.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); navigate(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); navigate(-1); }
+      });
+
+      // Swipe to step through. Ignored while zoomed, where a drag pans instead.
+      var sx = 0, sy = 0, st = 0, tracking = false;
+
+      lb.addEventListener('touchstart', function (e) {
+        tracking = !lb.classList.contains('zoomed') && e.touches.length === 1;
+        if (!tracking) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        st = Date.now();
+      }, { passive: true });
+
+      lb.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 800) {
+          swipeHandled = true;                   // stop the tap-to-zoom that follows
+          setTimeout(function () { swipeHandled = false; }, 500);
+          navigate(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      // The image toggles zoom; the dim area and the close button dismiss.
+      lb.addEventListener('click', function (e) {
+        if (swipeHandled) return;                 // a swipe just ran; not a tap
+        if (e.target === lbImg) {
+          if (lb.classList.contains('zoomed')) zoomOut(e); else zoomIn(e);
+          return;
+        }
+        if (e.target.closest('.lb-nav')) return;  // the buttons handle these
+        if (e.target.closest('.lb-close')) { dismiss(); return; }
+        // Leave caption clicks alone so the text stays selectable.
+        if (e.target.closest('.lb-cap')) return;
+        dismiss();
+      });
+
+      // Escape fires `cancel` before closing: intercept it so it fades out too.
+      lb.addEventListener('cancel', function (e) {
+        e.preventDefault();
+        dismiss();
+      });
+
+      lb.addEventListener('animationend', function (e) {
+        if (e.target === lb && lb.classList.contains('closing')) finish();
+      });
+
+      lb.addEventListener('close', function () {
+        clearTimeout(timer);
+        lb.classList.remove('closing');
+        resetZoom();
+        lbImg.removeAttribute('src');
+        if (opener) { opener.focus(); opener = null; }
+      });
+    })();
+  </script>
+</body>
+</html>
